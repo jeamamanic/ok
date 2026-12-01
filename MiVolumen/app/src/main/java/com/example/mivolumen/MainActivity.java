@@ -33,6 +33,12 @@ public class MainActivity extends Activity {
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         box.setPadding(pad, pad * 2, pad, pad);
 
+        TextView title = new TextView(this);
+        title.setText("Mi Volumen");
+        title.setTextSize(28);
+        title.setPadding(0, 0, 0, pad);
+        box.addView(title);
+
         for (int i = 0; i < streams.length; i++) {
             final int stream = streams[i];
             TextView label = new TextView(this);
@@ -71,6 +77,7 @@ public class MainActivity extends Activity {
         box.addView(permission);
 
         ScrollView scroll = new ScrollView(this);
+        scroll.setFitsSystemWindows(true);
         scroll.addView(box);
         setContentView(scroll);
     }
