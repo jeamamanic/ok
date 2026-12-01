@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: MiVolumen
@@ -25,3 +27,13 @@ jobs:
         with:
           name: MiVolumen-apk
           path: MiVolumen/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publicar APK como Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="mivolumen-${{ github.run_number }}"
+          gh release create "$TAG" "$GITHUB_WORKSPACE/MiVolumen/app/build/outputs/apk/debug/app-debug.apk#MiVolumen-1.0-debug.apk" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Mi Volumen 1.0 (build ${{ github.run_number }})" \
+            --notes "APK de depuración generado automáticamente desde ${{ github.sha }}."
